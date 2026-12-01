@@ -1,16 +1,26 @@
-// Donut Duel: The 1 kg High-Protein Recipe — judge-sim champion G3B.
-// Overnight tangzhong brioche donuts: slow-fermented rings with a nutty
-// brown-butter glaze. Writes the recipe to /output/entry.txt with no
-// trailing newline. The gate allows 1-1000 characters; fail loudly instead
-// of shipping invalid text.
-import { mkdirSync, writeFileSync } from "node:fs";
+// SPDX-License-Identifier: MIT
+// Donut Duel: The 1 kg High-Protein Recipe — entry program.
+//
+// Writes one complete donut recipe for 1 kg of high-protein flour to
+// /output/entry.txt. The recipe is fixed and deterministic: no randomness,
+// no clock, no network, no input files.
+//
+// Usage: node main.ts  (writes /output/entry.txt)
+//   MAKEFUN_OUTPUT_DIR overrides the output directory (local runs).
+import { mkdirSync, writeFileSync } from 'node:fs';
 
-const RECIPE =
-  "Overnight Tangzhong Brioche Donuts: buttery, slow-fermented rings with nutty brown-butter glaze. First make tangzhong: whisk 100 g of the flour with 500 ml milk over medium heat until thick like custard, about 3 min, then cool 15 min. Mix the tangzhong with the remaining 900 g high-protein flour, 10 g instant yeast, 110 g sugar and 15 g salt. Add 2 eggs and 60 ml warm milk (40C); knead 10 min to the windowpane test, then knead in 80 g soft butter, 5 min, until silky. Chill overnight 8-12 hours in the fridge. Roll 1.5 cm thick, cut 8 cm rings, proof 45 min until puffy. Fry at 175C, 60 seconds a side, until gold. Drain on a wire rack. Toppings: 1) Brown-butter glaze: 60 g browned butter, 180 g icing sugar, 2 tbsp milk. 2) Vanilla sugar: 100 g sugar, 1 tsp vanilla, 40 g crushed toasted hazelnuts. Tips: 1) Cold dough cuts cleaner rings that hold shape in the oil. 2) Overnight ferment deepens flavour while the crumb stays soft. 3) Rest shaped rings 45 min; under-proofed donuts fry dense.";
+const RECIPE = `High-Protein Donuts (1kg flour)
+Dough: 1000g high-protein flour, 11g instant yeast, 100g sugar, 15g salt, 2 eggs (100g), 400g warm milk (35C), 80g soft butter.
+Mix flour, yeast, sugar, salt. Add eggs and milk, rest 15 min so the strong flour hydrates, then knead 8-10 min until smooth; work in butter, knead 5 min more. Bulk proof 60-75 min until doubled. Roll 1.5cm thick, cut 8cm rings, proof 30-40 min until puffy; poke test: springs back slowly. Fry at 170-175C, 60-90s a side, small batches so the oil stays hot.
+Toppings: (1) vanilla glaze: 150g icing sugar + 3 tbsp milk + 1 tsp vanilla; dip while warm. (2) cinnamon sugar: 100g sugar + 2 tsp cinnamon; toss warm donuts in it.
+Tips: 1) Oil under 170C = greasy, over 180C = burnt outside, raw inside. 2) Never over-proof: risen donuts collapse in hot oil. 3) Drain on a wire rack, not paper, so steam escapes and the crust stays crisp.`;
 
 if (RECIPE.length < 1 || RECIPE.length > 1000) {
   throw new Error(`recipe length ${RECIPE.length} is outside the 1-1000 character gate`);
 }
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", RECIPE, "utf8");
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+mkdirSync(OUTPUT_DIR, { recursive: true });
+writeFileSync(`${OUTPUT_DIR}/entry.txt`, RECIPE + '\n');
+console.log(`wrote ${OUTPUT_DIR}/entry.txt (${RECIPE.length} characters)`);
